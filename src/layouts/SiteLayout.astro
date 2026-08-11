@@ -1,0 +1,48 @@
+---
+import { Badge } from "@/components/ui/badge";
+import { issues } from "@/data/issues";
+import "@/styles/global.css";
+
+type Props = {
+  title: string;
+  description: string;
+  activeSlug?: string;
+};
+
+const { title, description, activeSlug } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090b10" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="AI Weekly 首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>AI Weekly</span>
+        </a>
+        <nav aria-label="期刊归档">
+          {issues.map((issue) => (
+            <a class:list={["issue-nav-link", { active: activeSlug === issue.slug }]} href={`/issues/${issue.slug}/`}>
+              <Badge variant={activeSlug === issue.slug ? "default" : "outline"}>{issue.date}</Badge>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <span>AI WEEKLY / SIGNAL OVER NOISE</span>
+      <span>{issues.length} 期持续归档</span>
+    </footer>
+  </body>
+</html>

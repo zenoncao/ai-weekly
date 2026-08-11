@@ -1,6 +1,9 @@
 ---
-import { issues, type Issue } from "../../data/issues";
-import "../../styles/global.css";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { issues, type Issue } from "@/data/issues";
+import SiteLayout from "@/layouts/SiteLayout.astro";
 
 export function getStaticPaths() {
   return issues.map((issue) => ({
@@ -15,22 +18,12 @@ const { issue } = Astro.props;
 const categories = Array.from(new Set(issue.articles.map((article) => article.category)));
 ---
 
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{issue.title} | AI 优秀博客周刊</title>
-    <meta name="description" content={issue.deck} />
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="/">AI Weekly</a>
-      <nav aria-label="归档">
-        {issues.map((item) => <a class={item.slug === issue.slug ? "active" : ""} href={`/issues/${item.slug}/`}>{item.date}</a>)}
-      </nav>
-    </header>
-
-    <main>
+<SiteLayout
+  title={`${issue.title} | AI 优秀博客周刊`}
+  description={issue.deck}
+  activeSlug={issue.slug}
+>
+    <main class="page-shell">
       <article class="issue-page">
         <header class="issue-hero">
           <p class="eyebrow">ISSUE {issue.slug}</p>
@@ -43,13 +36,15 @@ const categories = Array.from(new Set(issue.articles.map((article) => article.ca
           </div>
         </header>
 
-        <section class="editorial">
-          <p>{issue.editorial}</p>
-        </section>
+        <Card className="editorial">
+          <CardContent>
+            <p>{issue.editorial}</p>
+          </CardContent>
+        </Card>
 
         <nav class="category-nav" aria-label="本期分类">
           {categories.map((category) => (
-            <a href={`#${category}`}>{category}</a>
+            <a href={`#${category}`}><Badge variant="outline">{category}</Badge></a>
           ))}
         </nav>
 
@@ -63,30 +58,38 @@ const categories = Array.from(new Set(issue.articles.map((article) => article.ca
               {issue.articles
                 .filter((article) => article.category === category)
                 .map((article) => (
-                  <article class="article-card" data-category={article.category}>
-                    <div class="article-topline">
-                      <span>{article.source}</span>
-                      <span>{article.date}</span>
-                    </div>
-                    <h3>
-                      <a href={article.url} target="_blank" rel="noreferrer">
-                        {article.title}
-                      </a>
-                    </h3>
-                    <p class="byline">{article.author}</p>
-                    <p>{article.summary}</p>
-                    <div class="article-notes">
-                      <p><strong>为什么值得读：</strong>{article.why}</p>
-                      <p><strong>适合谁：</strong>{article.audience}</p>
-                      <p><strong>事实/观点/推断：</strong>{article.factOpinionInference}</p>
-                    </div>
-                    <div class="tag-row">
-                      {article.tags.map((tag) => <span>{tag}</span>)}
-                    </div>
-                    <div class="rating-row">
-                      <span>信号 {article.signal}</span>
-                      <span>置信 {article.confidence}</span>
-                    </div>
+                  <article>
+                    <Card className="article-card" data-category={article.category}>
+                      <CardHeader>
+                        <div class="article-topline">
+                          <Badge variant="outline">{article.source}</Badge>
+                          <span>{article.date}</span>
+                        </div>
+                        <CardTitle className="article-title">
+                          <a href={article.url} target="_blank" rel="noreferrer">
+                            {article.title} <span aria-hidden="true">↗</span>
+                          </a>
+                        </CardTitle>
+                        <p class="byline">{article.author}</p>
+                      </CardHeader>
+                      <CardContent className="article-content">
+                        <p>{article.summary}</p>
+                        <Separator />
+                        <div class="article-notes">
+                          <p><strong>为什么值得读</strong>{article.why}</p>
+                          <p><strong>适合谁</strong>{article.audience}</p>
+                          <p><strong>事实 / 观点 / 推断</strong>{article.factOpinionInference}</p>
+                        </div>
+                        <div class="tag-row">
+                          {article.tags.map((tag) => <Badge variant="secondary">{tag}</Badge>)}
+                        </div>
+                        <Separator />
+                        <div class="rating-row">
+                          <Badge>信号 {article.signal}</Badge>
+                          <Badge variant="outline">置信 {article.confidence}</Badge>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </article>
                 ))}
             </div>
@@ -94,5 +97,4 @@ const categories = Array.from(new Set(issue.articles.map((article) => article.ca
         ))}
       </article>
     </main>
-  </body>
-</html>
+</SiteLayout>

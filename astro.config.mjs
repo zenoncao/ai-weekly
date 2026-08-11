@@ -1,5 +1,5 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://fuquay-varina-seven.vercel.app",
+  site: "https://ai-weekly-phi.vercel.app",
 });

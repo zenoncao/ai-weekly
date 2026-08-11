@@ -4,9 +4,9 @@
 
 一个用 Astro 构建的 AI 周刊静态站点，按周归档前沿 AI 研究、工程、产品和组织工作流文章。
 
-线上地址：https://fuquay-varina-seven.vercel.app
+线上地址：https://ai-weekly-phi.vercel.app
 
-首期地址：https://fuquay-varina-seven.vercel.app/issues/2026-06-09/
+首期地址：https://ai-weekly-phi.vercel.app/issues/2026-06-09/
 
 ## 内容定位
 
@@ -92,7 +92,7 @@ npm run preview
 
 项目已部署在 Vercel：
 
-https://fuquay-varina-seven.vercel.app
+https://ai-weekly-phi.vercel.app
 
 常用部署命令：
 

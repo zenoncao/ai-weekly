@@ -4,9 +4,9 @@
 
 An AI weekly static site built with Astro, curating frontier AI research, engineering, product, and organizational workflow articles.
 
-Website: https://fuquay-varina-seven.vercel.app
+Website: https://ai-weekly-phi.vercel.app
 
-Issue 001: https://fuquay-varina-seven.vercel.app/issues/2026-06-09/
+Issue 001: https://ai-weekly-phi.vercel.app/issues/2026-06-09/
 
 ## What This Is
 
@@ -92,7 +92,7 @@ Content rules:
 
 The site is deployed on Vercel:
 
-https://fuquay-varina-seven.vercel.app
+https://ai-weekly-phi.vercel.app
 
 Common production deployment command:
 

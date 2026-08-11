@@ -16,7 +16,7 @@
   --blue: #7ab7ff;
   --radius: 8px;
   --shadow: 0 18px 60px rgba(0, 0, 0, 0.32);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
 
 * {
@@ -37,6 +37,7 @@ body {
     var(--bg);
   color: var(--text);
   letter-spacing: 0;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
 
 a {
@@ -185,6 +186,27 @@ h3 {
   gap: 10px;
 }
 
+.signal-stat {
+  display: grid;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  background: rgba(17, 19, 26, 0.8);
+}
+
+.signal-stat span {
+  color: var(--muted);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.signal-stat strong {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1;
+}
+
 .signal-pill {
   display: flex;
   align-items: center;
@@ -216,12 +238,89 @@ h3 {
 }
 
 .issue-strip,
-.article-section {
+.article-section,
+.featured-section {
   padding: 48px 0;
 }
 
 .section-heading {
   margin-bottom: 20px;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.featured-card {
+  grid-column: span 4;
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-bottom: 5px solid var(--cyan);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, rgba(66, 232, 244, 0.08), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.featured-card-lead {
+  grid-column: span 6;
+  min-height: 340px;
+}
+
+.featured-card[data-category="研究与模型"] {
+  border-bottom-color: var(--violet);
+}
+
+.featured-card[data-category="工程与 Codex/Agent"] {
+  border-bottom-color: var(--cyan);
+}
+
+.featured-card[data-category="产品与设计"] {
+  border-bottom-color: var(--coral);
+}
+
+.featured-card[data-category="组织与工作流"] {
+  border-bottom-color: var(--gold);
+}
+
+.featured-card[data-category="X 高信号"] {
+  border-bottom-color: var(--blue);
+}
+
+.featured-card[data-category="延伸阅读"] {
+  border-bottom-color: var(--lime);
+}
+
+.featured-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.35);
+  background:
+    linear-gradient(180deg, rgba(66, 232, 244, 0.12), transparent 58%),
+    rgba(23, 26, 36, 0.94);
+}
+
+.featured-card h3 {
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.featured-card:not(.featured-card-lead) h3 {
+  font-size: 24px;
+}
+
+.featured-card p {
+  margin: 0;
+  color: #d5dbea;
+  line-height: 1.8;
 }
 
 .archive-grid,
@@ -418,6 +517,16 @@ h3 {
 
   .hero {
     grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .featured-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-card,
+  .featured-card-lead {
+    grid-column: auto;
     min-height: auto;
   }
 

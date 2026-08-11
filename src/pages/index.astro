@@ -3,6 +3,7 @@ import { issues, latestIssue } from "../data/issues";
 import "../styles/global.css";
 
 const categories = Array.from(new Set(latestIssue.articles.map((article) => article.category)));
+const featuredArticles = latestIssue.articles.filter((article) => article.signal === "高").slice(0, 4);
 ---
 
 <html lang="zh-CN">
@@ -35,6 +36,14 @@ const categories = Array.from(new Set(latestIssue.articles.map((article) => arti
           </div>
         </div>
         <aside class="signal-board" aria-label="本期结构">
+          <div class="signal-stat">
+            <span>本期篇数</span>
+            <strong>{latestIssue.articles.length}</strong>
+          </div>
+          <div class="signal-stat">
+            <span>高信号条目</span>
+            <strong>{latestIssue.articles.filter((article) => article.signal === "高").length}</strong>
+          </div>
           {categories.map((category) => (
             <a href={`/issues/${latestIssue.slug}/#${category}`} class="signal-pill">
               <span>{category}</span>
@@ -44,6 +53,34 @@ const categories = Array.from(new Set(latestIssue.articles.map((article) => arti
             </a>
           ))}
         </aside>
+      </section>
+
+      <section class="featured-section" aria-labelledby="featured-title">
+        <div class="section-heading">
+          <p class="eyebrow">FEATURED</p>
+          <h2 id="featured-title">本期最值得先读的 4 篇</h2>
+        </div>
+        <div class="featured-grid">
+          {featuredArticles.map((article, index) => (
+            <a
+              class={`featured-card ${index === 0 ? "featured-card-lead" : ""}`}
+              href={article.url}
+              target="_blank"
+              rel="noreferrer"
+              data-category={article.category}
+            >
+              <div class="article-topline">
+                <span>{article.category}</span>
+                <span>{article.date}</span>
+              </div>
+              <h3>{article.title}</h3>
+              <p>{article.summary}</p>
+              <div class="tag-row">
+                {article.tags.slice(0, 3).map((tag) => <span>{tag}</span>)}
+              </div>
+            </a>
+          ))}
+        </div>
       </section>
 
       <section class="issue-strip" aria-labelledby="archive-title">

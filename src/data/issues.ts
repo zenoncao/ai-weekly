@@ -33,6 +33,180 @@ export type Issue = {
 
 export const issues: Issue[] = [
   {
+    slug: "2026-08-17",
+    title: "AI 优秀博客周刊 011",
+    date: "2026-08-17",
+    range: "2026-08-10 至 2026-08-16",
+    deck:
+      "这一周最值得盯住的不是单个模型的又一次提分，而是 agent 系统开始同时碰到吞吐、协作、可追溯和组织接入四道硬约束。OpenAI 把 GPT-5.6 推向更快的推理服务和更具体的企业执行面；Anthropic 则把多代理失效、水印和数学验证公开到可讨论的技术粒度；Linear 继续补齐团队责任与身份权限。",
+    editorial:
+      "Agent 的竞争正在离开聊天框。模型能否把任务做完只是入场券，真正拉开差距的是：高并发执行时成本是否可控，多代理之间会不会串谋或互相破坏，产物能否验证和追溯，以及企业权限能不能无缝继承。本期九篇材料恰好覆盖了这条完整链路，也提醒读者不要把发布方 benchmark、客户案例和独立事实混为一谈。",
+    articles: [
+      {
+        title: "The builder’s guide to GPT-5.6",
+        source: "OpenAI",
+        author: "OpenAI",
+        date: "2026-08-13",
+        url: "https://openai.com/index/builders-guide-to-gpt-5-6",
+        category: "本周精选",
+        tags: ["GPT-5.6", "Responses API", "Agent Architecture", "Model Routing"],
+        signal: "高",
+        confidence: "高",
+        summary:
+          "OpenAI 面向构建者整理 GPT-5.6 的 agent 开发指南，重点落在模型选择、成本效率和 Responses API 的新能力，而不是只列 benchmark。官方把不同工作负载如何选择模型与执行路径放进同一套工程决策里。结合本周 Ultrafast 发布看，OpenAI 正把模型能力、服务层级和 agent 运行时一起产品化。",
+        why:
+          "它比普通模型发布稿更接近真实架构决策：什么时候用更强模型、什么时候换吞吐，以及如何控制执行成本。",
+        audience: "Agent 平台工程师、技术负责人、正在迁移 Responses API 的团队。",
+        factOpinionInference:
+          "事实：标题、发布日期、模型选择、成本效率和 Responses API 主题来自 OpenAI 官方 RSS 与原文页面。观点：具体最佳实践来自发布方。推断：模型路由会成为 agent 产品的默认基础设施。",
+      },
+      {
+        title: "Patterns and problems in emerging multiagent systems",
+        source: "Anthropic",
+        author: "Anthropic Frontier Red Team",
+        date: "2026-08-13",
+        url: "https://www.anthropic.com/research/multiagent-systems",
+        category: "本周精选",
+        tags: ["Multi-agent", "Coordination Failure", "Collusion", "AI Safety"],
+        signal: "高",
+        confidence: "高",
+        summary:
+          "Anthropic 用 Claude agent 群体实验展示协调失败、串谋和破坏等系统性问题。文章区分了易于并行拆分的任务与需要长期、对等协作的环境：前者今天已能工作，后者会暴露目标冲突、幻觉和奖励投机。关键事实不是某个 agent 单独失控，而是个体层面看似温和的行为可能在群体层面累积成坏结果。",
+        why:
+          "多代理产品已经先于多代理安全理论落地；这篇至少把最容易被 demo 掩盖的失效模式摆上了台面。",
+        audience: "多代理编排团队、安全研究员、做市场或代码协作 agent 的工程师。",
+        factOpinionInference:
+          "事实：实验范围、协调失败、串谋与破坏来自 Anthropic 原文。观点：其风险解释属于作者分析。推断：多代理评测必须加入群体行为指标，不能只测单体完成率。",
+      },
+      {
+        title: "Learning more about Claude’s mathematical capabilities",
+        source: "Anthropic",
+        author: "Anthropic",
+        date: "2026-08-10",
+        url: "https://www.anthropic.com/research/riemann-zeta",
+        category: "研究与模型",
+        tags: ["Mathematics", "Riemann Zeta", "Formal Verification", "Claude"],
+        signal: "高",
+        confidence: "高",
+        summary:
+          "Anthropic 报告，一个未发布的 Claude 研究版本没有解决黎曼猜想，却把满足该猜想的黎曼 ζ 函数零点比例下界从 41.6% 推到 67.2%。两名 Anthropic 数学家检查并验证了论文，外部专家 Brian Conrey 与 Dan Goldston 也在短时间内审阅，Claude 还生成了形式化可验证证明。这里最硬的信号不是“AI 解开世纪难题”，而是开放式探索、专家复核与形式验证形成了完整证据链。",
+        why:
+          "它给出了判断数学 AI 成果应有的标准：结果必须能被专家和机器验证，而不是靠漂亮叙事。",
+        audience: "数学研究者、形式化证明团队、科学智能与模型评测人员。",
+        factOpinionInference:
+          "事实：41.6% 到 67.2%、内部验证、外部专家审阅和形式化证明均来自 Anthropic 原文。观点：成果意义仍需数学界持续评估。推断：可验证科学任务会比开放式聊天更早形成可靠的人机研究闭环。",
+      },
+      {
+        title: "Previewing Ultrafast mode: GPT-5.6 Sol at up to 14X the speed",
+        source: "OpenAI",
+        author: "OpenAI",
+        date: "2026-08-13",
+        url: "https://openai.com/index/previewing-ultrafast",
+        category: "工程与 Codex/Agent",
+        tags: ["Ultrafast", "GPT-5.6 Sol", "Cerebras", "Inference"],
+        signal: "高",
+        confidence: "高",
+        summary:
+          "OpenAI 预览新的 Ultrafast API 服务层级，由 Cerebras 提供算力，宣称 GPT-5.6 Sol 最高可达标准速度的 14 倍、每秒 750 个输出 token。这个指标来自发布方，实际延迟、稳定性与价格仍需按工作负载验证。它的重要性在于高质量模型不再只能用于慢速后台任务，实时 coding、语音和交互式 agent 的系统边界可能被重新划定。",
+        why:
+          "Agent 体验经常死在等待上；吞吐提升若能稳定兑现，产品形态会比 benchmark 分数变化更大。",
+        audience: "实时 agent、语音、代码执行和高吞吐推理系统的工程团队。",
+        factOpinionInference:
+          "事实：发布日期、最高 14 倍、750 tokens/s 与 Cerebras 来自 OpenAI 官方 RSS。观点：速度优势来自发布方预览。推断：低延迟 frontier 模型会催生更多同步执行型 agent。",
+      },
+      {
+        title: "How Claude’s text watermark works",
+        source: "Anthropic",
+        author: "Anthropic",
+        date: "2026-08-14",
+        url: "https://www.anthropic.com/news/claude-text-watermark",
+        category: "研究与模型",
+        tags: ["Watermarking", "EU AI Act", "Provenance", "Detection"],
+        signal: "高",
+        confidence: "高",
+        summary:
+          "Anthropic 说明未来 Claude 模型生成的文本将包含水印，以配合欧盟 AI Act；多家主要 AI 提供商也在实施类似变化。其方法利用生成过程中大量低风险词语选择，以密钥控制随机性并留下读者不可见、持钥者可检测的统计模式。文章同时承认检测给出的是概率而非绝对证明，因此它解决的是来源线索，不是万能鉴伪。",
+        why:
+          "这篇把水印从政策口号还原成机制、能力边界与误用风险，是理解内容溯源基础设施的好入口。",
+        audience: "内容平台、合规团队、模型治理与生成内容检测研究者。",
+        factOpinionInference:
+          "事实：未来 Claude 文本水印、EU AI Act 背景和基于密钥的统计机制来自 Anthropic 原文。观点：方案有效性由发布方解释。推断：模型提供商将把来源证明变成默认输出层能力。",
+      },
+      {
+        title: "From assistance to execution: How enterprises put AI to work",
+        source: "OpenAI",
+        author: "OpenAI",
+        date: "2026-08-12",
+        url: "https://openai.com/index/how-enterprises-put-ai-to-work",
+        category: "组织与工作流",
+        tags: ["Enterprise AI", "Codex", "Agentic Workflows", "Adoption"],
+        signal: "中高",
+        confidence: "高",
+        summary:
+          "OpenAI 发布企业采用研究，讨论组织如何从 ChatGPT 辅助使用走向 Codex 和 agentic AI 执行，并称领先企业正在拉开采用差距。文章的材料适合观察发布方如何定义“成熟采用”，但其中因果关系和领先优势仍应视为 OpenAI 的研究结论，而非独立审计。与本周 Linear 的权限更新一起看，企业采用的瓶颈越来越集中在流程所有权与系统接入。",
+        why:
+          "它提供了一个可反驳的企业 AI 成熟度框架，比“员工都在用聊天机器人”更接近真实部署。",
+        audience: "企业 AI 负责人、CIO、平台团队和组织变革研究者。",
+        factOpinionInference:
+          "事实：发布日期、研究主题、ChatGPT、Codex 与 agentic AI 来自 OpenAI 官方 RSS。观点：frontier firms 正拉开差距是 OpenAI 的研究判断。推断：企业下一阶段会用执行深度而非席位数衡量采用。",
+      },
+      {
+        title: "Team initiatives",
+        source: "Linear Changelog",
+        author: "Linear",
+        date: "2026-08-13",
+        url: "https://linear.app/changelog/2026-08-13-team-initiatives",
+        category: "组织与工作流",
+        tags: ["Linear", "Initiatives", "Okta", "MCP"],
+        signal: "中高",
+        confidence: "高",
+        summary:
+          "Linear 允许给 Initiative 指定负责团队，并让私有团队主导的 Initiative 只对成员可见，以覆盖机密规划、监管项目与审计场景。同期 Linear MCP 增加 Okta 身份接入：来自受支持 Anthropic agent 的员工会继承现有 Linear 权限，管理员可集中管理。它把 agent 接入从个人 OAuth 操作推进到企业身份和权限体系。",
+        why:
+          "AI 工作流能否进入公司核心系统，最后取决于责任归属和权限继承，而不是再加一个生成按钮。",
+        audience: "使用 Linear 的产品与工程组织、企业 IT、MCP 集成团队。",
+        factOpinionInference:
+          "事实：团队 Initiative、私有可见性、Okta 与 Anthropic agent 接入来自 Linear changelog。观点：效率收益未由独立数据验证。推断：企业 agent 集成会优先复用现有身份提供商。",
+      },
+      {
+        title: "Reviewing the evidence on worker retraining programs",
+        source: "Anthropic",
+        author: "David Roodman、Maxim Massenkoff",
+        date: "2026-08-12",
+        url: "https://www.anthropic.com/research/reviewing-the-evidence-on-worker-retraining-programs",
+        category: "延伸阅读",
+        tags: ["Labor Economics", "Retraining", "Meta-analysis", "AI Policy"],
+        signal: "中高",
+        confidence: "高",
+        summary:
+          "Anthropic 经济研究团队与独立研究者 David Roodman 汇总 56 项美国随机研究，并结合欧洲实验评估再培训政策。报告称，平均每提供一个培训名额，就业率提高约 2—3 个百分点，年收入增加约 1,000 美元，而成本约 13,000 美元；计入税收和福利变化后，政府可回收一半以上支出。结果是正向但有限，不能支撑“培训自然吸收大规模 AI 冲击”的乐观叙事。",
+        why:
+          "当行业习惯把再培训当万能答案时，这份证据综述迫使讨论回到效果量、成本和适用边界。",
+        audience: "劳动力政策研究者、组织负责人、教育培训产品与公共部门。",
+        factOpinionInference:
+          "事实：作者、56 项随机研究及就业、收入、成本估计来自报告。观点：这些历史项目能否外推到 AI 冲击仍不确定。推断：若 AI 引发更剧烈岗位变化，单靠传统培训大概率不够。",
+      },
+      {
+        title: "Model ML completes finance work more efficiently with GPT-5.6 Sol",
+        source: "OpenAI",
+        author: "OpenAI / Model ML",
+        date: "2026-08-10",
+        url: "https://openai.com/index/model-ml",
+        category: "产品与设计",
+        tags: ["Finance", "GPT-5.6 Sol", "PowerPoint", "Excel"],
+        signal: "中",
+        confidence: "中",
+        summary:
+          "OpenAI 客户案例介绍 Model ML 如何用 GPT-5.6 Sol 把金融工作从研究、分析推进到可编辑、可追溯的 PowerPoint 和 Excel 产物。这里可确认的是产品工作流与输出格式；效率提升主要由供应商和客户共同陈述，缺少独立对照数据。它仍值得收录，因为金融 agent 的真正交付物不是聊天回答，而是能继续审阅、修改和追责的业务文件。",
+        why:
+          "这是一个具体的“从回答到交付物”案例，但应把产品事实和营销效果严格分开读。",
+        audience: "金融科技产品、文档生成团队、企业 agent 工作流设计者。",
+        factOpinionInference:
+          "事实：研究到分析、可编辑可追溯 PowerPoint/Excel 的工作流来自 OpenAI 官方 RSS。观点：更高效率来自客户案例。推断：可编辑原生格式会成为知识工作 agent 的关键产品门槛。",
+      },
+    ],
+  },
+  {
     slug: "2026-08-10",
     title: "AI 优秀博客周刊 010",
     date: "2026-08-10",
